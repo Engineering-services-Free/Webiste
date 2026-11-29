@@ -13,8 +13,8 @@ import { ProjectDetailsPage } from "../features/projects/ProjectDetailsPage";
 import { ProjectsPage } from "../features/projects/ProjectsPage";
 import { ServiceDetailsPage } from "../features/services/ServiceDetailsPage";
 import { ServicesPage } from "../features/services/ServicesPage";
+import { CareerDetailsPage } from "@/features/careers/CareerDetailsPage";
 import { Careers } from "@/features/careers/Careers";
-import { CareerPostList } from "@/features/careers/components/CareerPostList";
 
 export function WebsiteRoutes({ location }: { location?: Location }) {
   return (
@@ -31,7 +31,8 @@ export function WebsiteRoutes({ location }: { location?: Location }) {
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/documents" element={<DocumentsPage />} />
       <Route path="/documents/:id" element={<DocumentDetailsPage />} />
-      <Route path="/careers" element={<Careers />} /> 
+      <Route path="/careers" element={<Careers />} />
+      <Route path="/careers/:id" element={<CareerDetailsPage />} />
       <Route path="/404" element={<UniversalError type="not-found" />} />
       <Route path="*" element={<UniversalError type="not-found" />} />
     </Routes>
