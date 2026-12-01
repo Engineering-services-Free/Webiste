@@ -35,6 +35,41 @@ export interface CareerPost {
   updatedAt: string;
 }
 
+export interface ResumeUploadResult {
+  url?: string;
+  storagePath?: string;
+}
+
+export interface UploadResumeResponse {
+  success: true;
+  message: string;
+  data: ResumeUploadResult;
+}
+
+export interface CreateCareerApplyInput {
+  jobId: string;
+  fullName: string;
+  email: string;
+  phone: string;
+  bio?: string;
+  resume: string;
+}
+
+export type CheckCareerApplyInput = Pick<
+  CreateCareerApplyInput,
+  "jobId" | "email" | "phone"
+>;
+
+export interface CheckCareerApplyResponse {
+  success: true;
+  data: { eligible: true };
+}
+
+export interface CreateCareerApplyResponse {
+  success: true;
+  message: string;
+}
+
 export interface GetCareerPostsParams extends PaginationParams {
   jobCategory?: string | string[];
   jobType?: JobType | JobType[];

@@ -3,11 +3,16 @@ import { apiClient } from "./apiclients";
 import type {
   CareerCategory,
   CareerPost,
+  CheckCareerApplyInput,
+  CheckCareerApplyResponse,
+  CreateCareerApplyInput,
+  CreateCareerApplyResponse,
   GetCareerCategoriesParams,
   GetCareerCategoriesResponse,
   GetCareerPostResponse,
   GetCareerPostsParams,
   GetCareerPostsResponse,
+  UploadResumeResponse,
 } from "../typings/career.typings";
 
 type RawCareerPost = Omit<CareerPost, "id"> & {
@@ -107,4 +112,35 @@ export function getCareerCategories(
       ...response.data,
       data: response.data.data.map(normalizeCareerCategory),
     }));
+}
+
+export function createCareerApply(
+  input: CreateCareerApplyInput,
+): Promise<CreateCareerApplyResponse> {
+  return apiClient
+    .post<CreateCareerApplyResponse>("/careers/applications", input)
+    .then((response) => response.data);
+}
+
+export function checkCareerApply(
+  input: CheckCareerApplyInput,
+): Promise<CheckCareerApplyResponse> {
+  return apiClient
+    .post<CheckCareerApplyResponse>("/careers/applications/check", input)
+    .then((response) => response.data);
+}
+
+export function uploadResume(file: File): Promise<UploadResumeResponse> {
+  const formData = new FormData();
+
+  formData.append("file", file);
+  formData.append("folder", "resumes");
+
+  return apiClient
+    .post<UploadResumeResponse>("/uploads/resume", formData, {
+      headers: {
+        "Content-Type": "multipart/form-data",
+      },
+    })
+    .then((response) => response.data);
 }
