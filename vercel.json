@@ -25,6 +25,14 @@
       "destination": "/index.html"
     },
     {
+      "source": "/careers",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/careers/:id",
+      "destination": "/index.html"
+    },
+    {
       "source": "/blogs",
       "destination": "/index.html"
     },
