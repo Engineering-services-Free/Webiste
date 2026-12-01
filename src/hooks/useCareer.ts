@@ -1,12 +1,17 @@
-import { keepPreviousData, useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useMutation, useQuery } from "@tanstack/react-query";
 
 import {
+  checkCareerApply,
+  createCareerApply,
   getCareerCategories,
   getCareerPostById,
   getCareerPosts,
+  uploadResume,
 } from "../api/careers.api";
 
 import type {
+  CheckCareerApplyInput,
+  CreateCareerApplyInput,
   GetCareerCategoriesParams,
   GetCareerPostsParams,
 } from "../typings/career.typings";
@@ -40,5 +45,23 @@ export function useCareerCategories(params?: GetCareerCategoriesParams) {
     queryFn: () => getCareerCategories(params),
     staleTime: PUBLIC_LIST_STALE_TIME,
     placeholderData: keepPreviousData,
+  });
+}
+
+export function useCreateCareerApply() {
+  return useMutation({
+    mutationFn: (input: CreateCareerApplyInput) => createCareerApply(input),
+  });
+}
+
+export function useCheckCareerApply() {
+  return useMutation({
+    mutationFn: (input: CheckCareerApplyInput) => checkCareerApply(input),
+  });
+}
+
+export function useUploadResume() {
+  return useMutation({
+    mutationFn: (file: File) => uploadResume(file),
   });
 }
