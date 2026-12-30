@@ -188,14 +188,24 @@ export function SiteFooter() {
 
       <div className="container-site flex flex-col items-start justify-between gap-4 py-8 text-sm text-white/45 sm:flex-row sm:items-center">
         <p>© {year} Muthammal Engineering Services. All rights reserved.</p>
-        <button
-          type="button"
-          onClick={() => scrollToY(0)}
-          className="inline-flex items-center gap-2 uppercase tracking-[0.16em] transition hover:text-white"
-        >
-          Back to top
-          <ArrowUp className="size-4" />
-        </button>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <nav aria-label="Legal information" className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link to="/privacy-policy" className="transition hover:text-white">
+              Privacy Policy
+            </Link>
+            <Link to="/terms" className="transition hover:text-white">
+              Terms of Service
+            </Link>
+          </nav>
+          <button
+            type="button"
+            onClick={() => scrollToY(0)}
+            className="inline-flex items-center gap-2 uppercase tracking-[0.16em] transition hover:text-white"
+          >
+            Back to top
+            <ArrowUp className="size-4" />
+          </button>
+        </div>
       </div>
     </footer>
   );

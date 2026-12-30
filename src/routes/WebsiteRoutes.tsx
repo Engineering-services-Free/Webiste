@@ -15,6 +15,8 @@ import { ServiceDetailsPage } from "../features/services/ServiceDetailsPage";
 import { ServicesPage } from "../features/services/ServicesPage";
 import { CareerDetailsPage } from "@/features/careers/CareerDetailsPage";
 import { Careers } from "@/features/careers/Careers";
+import { PrivacyPolicyPage } from "@/features/legal/PrivacyPolicyPage";
+import { TermsOfServicePage } from "@/features/legal/TermsOfServicePage";
 
 export function WebsiteRoutes({ location }: { location?: Location }) {
   return (
@@ -33,6 +35,8 @@ export function WebsiteRoutes({ location }: { location?: Location }) {
       <Route path="/documents/:id" element={<DocumentDetailsPage />} />
       <Route path="/careers" element={<Careers />} />
       <Route path="/careers/:id" element={<CareerDetailsPage />} />
+      <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
+      <Route path="/terms" element={<TermsOfServicePage />} />
       <Route path="/404" element={<UniversalError type="not-found" />} />
       <Route path="*" element={<UniversalError type="not-found" />} />
     </Routes>

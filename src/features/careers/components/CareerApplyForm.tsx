@@ -1,6 +1,7 @@
 import { CheckCircle2, FileText, Loader2, X } from "lucide-react";
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import axios from "axios";
+import { Link } from "react-router-dom";
 
 import {
   useCheckCareerApply,
@@ -346,7 +347,14 @@ export const CareerApplyForm = ({ post }: CareerApplyFormProps) => {
 
             <span>
               By using this form you agree with the storage and handling of your
-              data by this website. <span className="text-brand-red">*</span>
+              data by this website. Read our{" "}
+              <Link
+                to="/privacy-policy"
+                className="font-medium text-brand underline decoration-brand/40 underline-offset-2 transition hover:decoration-brand"
+              >
+                Privacy Policy
+              </Link>
+              . <span className="text-brand-red">*</span>
             </span>
           </label>
 
