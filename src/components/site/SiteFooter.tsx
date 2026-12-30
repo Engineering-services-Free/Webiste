@@ -1,4 +1,5 @@
 import { ArrowUp, ArrowUpRight, Globe, Mail, MessageCircle, Phone } from "lucide-react";
+import { memo } from "react";
 import { Link } from "react-router-dom";
 
 import { useContact } from "@/hooks/useContact";
@@ -8,7 +9,8 @@ import { formatPhone, isHttpUrl, telHref, whatsappHref } from "@/lib/format";
 import { Marquee, Reveal } from "./motion";
 import { BrandMark } from "./SiteHeader";
 import { NAV_LINKS } from "@/lib/site";
-import { ButtonLink, GridLines } from "./ui";
+import { ButtonLink } from "./ButtonLink";
+import { GridLines } from "./GridLines";
 import { scrollToY } from "@/lib/scroll";
 
 export function CtaBand() {
@@ -69,7 +71,7 @@ export function CtaBand() {
   );
 }
 
-export function SiteFooter() {
+function SiteFooterComponent() {
   const contact = useContact().data?.data;
   const services = useServices({ status: "published" }).data?.data ?? [];
   const year = new Date().getFullYear();
@@ -210,3 +212,5 @@ export function SiteFooter() {
     </footer>
   );
 }
+
+export const SiteFooter = memo(SiteFooterComponent);

@@ -1,12 +1,12 @@
 import { ArrowUp, MessageCircle } from "lucide-react";
 import {
   AnimatePresence,
-  motion,
   useMotionValue,
   useMotionValueEvent,
   useScroll,
   useSpring,
 } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useState } from "react";
 
 import { useContact } from "@/hooks/useContact";

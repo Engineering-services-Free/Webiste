@@ -1,6 +1,5 @@
 import {
   animate,
-  motion,
   useInView,
   useReducedMotion,
   useScroll,
@@ -8,7 +7,9 @@ import {
   type HTMLMotionProps,
   type Variants,
 } from "motion/react";
+import * as motion from "motion/react-m";
 import {
+  memo,
   useEffect,
   useRef,
   useState,
@@ -177,7 +178,7 @@ export function ParallaxImage({
 }
 
 /** Image that fades in once loaded and degrades to a neutral panel on error. */
-export function SmartImage({
+function SmartImageComponent({
   src,
   alt,
   className,
@@ -188,8 +189,18 @@ export function SmartImage({
   className?: string;
   eager?: boolean;
 }) {
-  const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const imageRef = useRef<HTMLImageElement>(null);
+  const [loadedSrc, setLoadedSrc] = useState<string>();
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const loaded = src !== undefined && loadedSrc === src;
+  const failed = src !== undefined && failedSrc === src;
+
+  useEffect(() => {
+    const image = imageRef.current;
+    if (src && image?.complete && image.naturalWidth > 0) {
+      setLoadedSrc(src);
+    }
+  }, [src]);
 
   if (!src || failed) {
     return (
@@ -206,20 +217,24 @@ export function SmartImage({
 
   return (
     <img
+      ref={imageRef}
       src={src}
       alt={alt}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
-      onLoad={() => setLoaded(true)}
-      onError={() => setFailed(true)}
+      fetchPriority={eager ? "high" : undefined}
+      onLoad={() => setLoadedSrc(src)}
+      onError={() => setFailedSrc(src)}
       className={cn(
         "transition-opacity duration-700",
-        loaded ? "opacity-100" : "opacity-0",
+        loaded ? "opacity-100" : "animate-pulse bg-muted opacity-60",
         className,
       )}
     />
   );
 }
+
+export const SmartImage = memo(SmartImageComponent);
 
 /**
  * Shows the whole image inside a fixed-ratio card without cropping: the photo is

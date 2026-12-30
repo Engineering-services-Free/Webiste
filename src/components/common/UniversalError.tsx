@@ -3,9 +3,9 @@ import { useNavigate } from "react-router-dom";
 
 import { Button } from "../ui/button";
 import { type UniversalErrorType } from "./universalError.utils";
-import animationUrl from "./Lonely 404.json?url";
 
-type LottieSvgComponent = typeof import("lottie-react").LottieSvg;
+type ErrorAnimationComponent =
+  typeof import("./UniversalErrorAnimation").UniversalErrorAnimation;
 
 interface UniversalErrorProps {
   type: UniversalErrorType;
@@ -37,17 +37,18 @@ const errorContent: Record<
 
 export function UniversalError({ type, onRetry }: UniversalErrorProps) {
   const navigate = useNavigate();
-  const [LottieSvg, setLottieSvg] = useState<LottieSvgComponent | null>(null);
+  const [ErrorAnimation, setErrorAnimation] =
+    useState<ErrorAnimationComponent | null>(null);
   const [animationUnavailable, setAnimationUnavailable] = useState(false);
   const content = errorContent[type];
 
   useEffect(() => {
     let active = true;
 
-    void import("lottie-react")
+    void import("./UniversalErrorAnimation")
       .then((module) => {
         if (active) {
-          setLottieSvg(() => module.LottieSvg);
+          setErrorAnimation(() => module.UniversalErrorAnimation);
         }
       })
       .catch(() => {
@@ -66,16 +67,10 @@ export function UniversalError({ type, onRetry }: UniversalErrorProps) {
       className="mx-auto flex min-h-[70vh] w-full max-w-3xl flex-col items-center justify-center px-6 py-12 text-center"
       role="alert"
     >
-      {!animationUnavailable && LottieSvg ? (
-        <LottieSvg
-          src={animationUrl}
+      {!animationUnavailable && ErrorAnimation ? (
+        <ErrorAnimation
           className="aspect-[7/4] w-full max-w-[min(28rem,80vw)]"
-          autoplay
-          loop
-          aria-hidden="true"
-          subscriptions={{
-            error: () => setAnimationUnavailable(true),
-          }}
+          onError={() => setAnimationUnavailable(true)}
         />
       ) : (
         <div

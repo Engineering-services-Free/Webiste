@@ -1,6 +1,7 @@
 import { Menu, X } from "lucide-react";
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/react";
-import { useEffect, useState } from "react";
+import { AnimatePresence, useMotionValueEvent, useScroll } from "motion/react";
+import * as motion from "motion/react-m";
+import { memo, useEffect, useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 
 import { useContact } from "@/hooks/useContact";
@@ -9,7 +10,7 @@ import { EASE, NAV_LINKS } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 
-import { ButtonLink } from "./ui";
+import { ButtonLink } from "./ButtonLink";
 import { lockScroll } from "@/lib/scroll";
 
 export function BrandMark({ className }: { className?: string }) {
@@ -28,7 +29,7 @@ export function BrandMark({ className }: { className?: string }) {
   );
 }
 
-export function SiteHeader() {
+function SiteHeaderComponent() {
   const { scrollY } = useScroll();
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -172,3 +173,5 @@ export function SiteHeader() {
     </>
   );
 }
+
+export const SiteHeader = memo(SiteHeaderComponent);

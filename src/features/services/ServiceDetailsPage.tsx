@@ -1,5 +1,6 @@
 import { Check, Minus, Plus } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence } from "motion/react";
+import * as motion from "motion/react-m";
 import { useState } from "react";
 import { useParams } from "react-router-dom";
 

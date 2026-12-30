@@ -1,5 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { AnimatePresence, animate, motion, useMotionValue, useTransform } from "motion/react";
+import { AnimatePresence, animate, useMotionValue, useTransform } from "motion/react";
+import * as motion from "motion/react-m";
 import { useEffect, useState, useSyncExternalStore } from "react";
 
 import { EASE } from "@/lib/site";

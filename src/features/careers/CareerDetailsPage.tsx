@@ -1,5 +1,5 @@
 import { ArrowLeft } from "lucide-react";
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import { Link, useParams } from "react-router-dom";
 
 import { UniversalError } from "@/components/common/UniversalError";

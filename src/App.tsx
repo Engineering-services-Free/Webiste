@@ -1,4 +1,4 @@
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import { AnimatePresence, domAnimation, LazyMotion, MotionConfig } from "motion/react";
 import { BrowserRouter, useLocation } from "react-router-dom";
 
 import { UniversalLoader } from "./components/common/UniversalLoader";
@@ -24,12 +24,12 @@ function SiteLayout() {
       <ScrollProgress />
       <SiteHeader />
 
-      <AnimatePresence mode="wait" onExitComplete={() => scrollToY(0, true)}>
-        <motion.main id="main" key={location.pathname} className="flex-1">
-          <PageCurtain />
-          <WebsiteRoutes location={location} />
-        </motion.main>
-      </AnimatePresence>
+      <main id="main" className="flex-1">
+        <AnimatePresence mode="wait" onExitComplete={() => scrollToY(0, true)}>
+          <PageCurtain key={location.pathname} />
+        </AnimatePresence>
+        <WebsiteRoutes location={location} />
+      </main>
 
       {showCta && <CtaBand />}
       <SiteFooter />
@@ -44,9 +44,11 @@ function SiteLayout() {
 export default function App() {
   return (
     <MotionConfig reducedMotion="user">
-      <BrowserRouter>
-        <SiteLayout />
-      </BrowserRouter>
+      <LazyMotion features={domAnimation}>
+        <BrowserRouter>
+          <SiteLayout />
+        </BrowserRouter>
+      </LazyMotion>
     </MotionConfig>
   );
 }

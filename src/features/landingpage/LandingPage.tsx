@@ -7,7 +7,8 @@ import {
   Timer,
   Zap,
 } from "lucide-react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { useScroll, useTransform } from "motion/react";
+import * as motion from "motion/react-m";
 import { useRef } from "react";
 
 import {

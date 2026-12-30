@@ -1,89 +1,24 @@
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
-import { motion } from "motion/react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
+import * as motion from "motion/react-m";
 
 import { HtmlContent } from "@/components/common/HtmlContent";
 import { UniversalError } from "@/components/common/UniversalError";
 import { getUniversalErrorType } from "@/components/common/universalError.utils";
-import { useMagnetic } from "@/hooks/useMagnetic";
 import { isHtml } from "@/lib/format";
 import { scrollToY, useIntroDone } from "@/lib/scroll";
 import { cn } from "@/lib/utils";
 import type { Pagination as PaginationMeta } from "@/typings/api.typings";
 
 import { Reveal, SmartImage, SplitText } from "./motion";
+import { GridLines } from "./GridLines";
 
-const MotionLink = motion.create(Link);
 import { EASE } from "@/lib/site";
 
-type ButtonTone = "light" | "dark" | "outline-light" | "outline-dark";
-
-const toneClasses: Record<ButtonTone, string> = {
-  light: "bg-white text-ink hover:bg-white/90",
-  dark: "bg-ink text-white hover:bg-ink-soft",
-  "outline-light": "border border-white/40 text-white hover:bg-white hover:text-ink",
-  "outline-dark": "border border-ink/25 text-ink hover:bg-ink hover:text-white",
-};
-
-interface ButtonLinkProps {
-  to: string;
-  children: ReactNode;
-  tone?: ButtonTone;
-  className?: string;
-  external?: boolean;
-  icon?: ReactNode;
-}
-
-/** Uppercase pill-less CTA with a sliding arrow, modelled on the Altnest buttons. */
-export function ButtonLink({
-  to,
-  children,
-  tone = "dark",
-  className,
-  external,
-  icon,
-}: ButtonLinkProps) {
-  const magnetic = useMagnetic<HTMLAnchorElement>();
-  const classes = cn(
-    "group/btn inline-flex h-12 items-center gap-3 whitespace-nowrap rounded-[4px] px-6 text-[0.8rem] font-semibold uppercase tracking-[0.14em] transition-colors duration-300",
-    toneClasses[tone],
-    className,
-  );
-  const content = (
-    <>
-      <span>{children}</span>
-      <span className="relative block size-4 overflow-hidden">
-        <span className="absolute inset-0 transition-transform duration-500 ease-out group-hover/btn:translate-x-full group-hover/btn:-translate-y-full">
-          {icon ?? <ArrowUpRight className="size-4" />}
-        </span>
-        <span className="absolute inset-0 -translate-x-full translate-y-full transition-transform duration-500 ease-out group-hover/btn:translate-x-0 group-hover/btn:translate-y-0">
-          {icon ?? <ArrowUpRight className="size-4" />}
-        </span>
-      </span>
-    </>
-  );
-
-  if (external) {
-    return (
-      <motion.a
-        href={to}
-        target="_blank"
-        rel="noopener noreferrer"
-        className={classes}
-        {...magnetic}
-      >
-        {content}
-      </motion.a>
-    );
-  }
-
-  return (
-    <MotionLink to={to} className={classes} {...magnetic}>
-      {content}
-    </MotionLink>
-  );
-}
+export { ButtonLink } from "./ButtonLink";
+export { GridLines } from "./GridLines";
+export { PageSkeleton } from "./PageSkeleton";
 
 export function SectionHeading({
   eyebrow,
@@ -325,19 +260,6 @@ export function PageHero({
   );
 }
 
-/** Faint architectural grid used as texture on dark sections. */
-export function GridLines({ className }: { className?: string }) {
-  return (
-    <div
-      aria-hidden="true"
-      className={cn(
-        "pointer-events-none absolute inset-0 -z-10 opacity-[0.07] [background-image:linear-gradient(to_right,white_1px,transparent_1px),linear-gradient(to_bottom,white_1px,transparent_1px)] [background-size:96px_96px] [mask-image:linear-gradient(to_bottom,black,transparent_85%)]",
-        className,
-      )}
-    />
-  );
-}
-
 const drawIn = {
   initial: { pathLength: 0, opacity: 0 },
   whileInView: { pathLength: 1, opacity: 1 },
@@ -411,19 +333,6 @@ export function BuildingGeometry({ className }: { className?: string }) {
           <motion.path {...line(1.7, 1.2)} d="M1060 620h120M1120 560v120" />
         </g>
       </svg>
-    </div>
-  );
-}
-
-export function PageSkeleton() {
-  return (
-    <div aria-busy="true">
-      <div className="min-h-[60vh] animate-pulse bg-ink" />
-      <div className="container-site grid gap-6 py-20 md:grid-cols-3">
-        {[0, 1, 2].map((item) => (
-          <div key={item} className="aspect-[4/5] animate-pulse rounded-md bg-muted" />
-        ))}
-      </div>
     </div>
   );
 }

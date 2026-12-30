@@ -1,5 +1,5 @@
 import { ArrowRight, MapPin } from "lucide-react";
-import { motion } from "motion/react";
+import * as motion from "motion/react-m";
 import { Link } from "react-router-dom";
 
 import { EmptyState, Pagination } from "@/components/site/ui";
