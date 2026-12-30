@@ -20,7 +20,7 @@ export function BrandMark({ className }: { className?: string }) {
       </span>
       <span className="font-logo text-[1.05rem] font-extrabold uppercase leading-none tracking-[0.06em] sm:text-[1.2rem]">
         Muthammal
-        <span className="mt-1.5 block text-[0.6rem] font-semibold tracking-[0.24em] opacity-80 sm:text-[0.66rem]">
+        <span className="mt-1.5 block whitespace-nowrap text-[0.6rem] font-semibold tracking-[0.24em] opacity-80 sm:text-[0.66rem]">
           Engineering Services
         </span>
       </span>

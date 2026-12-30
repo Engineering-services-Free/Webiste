@@ -219,7 +219,7 @@ export function ClientLogo({
 export function DocumentCard({ document }: { document: WebsiteDocument }) {
   return (
     <Link
-      to={`/documents/${document.id}`}
+      to={`/resources/${document.id}`}
       data-cursor="Open"
       className="group relative flex h-full flex-col justify-between overflow-hidden rounded-md border border-ink/10 bg-white p-8 transition-colors duration-500 hover:border-ink hover:bg-ink hover:text-white"
     >

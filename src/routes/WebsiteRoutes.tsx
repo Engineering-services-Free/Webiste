@@ -31,8 +31,8 @@ export function WebsiteRoutes({ location }: { location?: Location }) {
       <Route path="/blogs" element={<BlogsPage />} />
       <Route path="/blogs/:slug" element={<BlogDetailsPage />} />
       <Route path="/contact" element={<ContactPage />} />
-      <Route path="/documents" element={<DocumentsPage />} />
-      <Route path="/documents/:id" element={<DocumentDetailsPage />} />
+      <Route path="/resources" element={<DocumentsPage />} />
+      <Route path="/resources/:id" element={<DocumentDetailsPage />} />
       <Route path="/careers" element={<Careers />} />
       <Route path="/careers/:id" element={<CareerDetailsPage />} />
       <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />

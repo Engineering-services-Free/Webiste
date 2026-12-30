@@ -42,7 +42,7 @@ export function DocumentDetailsPage() {
         description={document.description}
         crumbs={[
           { label: "Home", to: "/" },
-          { label: "Documents", to: "/documents" },
+          { label: "Resources", to: "/resources" },
           { label: document.title },
         ]}
       >

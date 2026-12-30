@@ -7,6 +7,6 @@ export const NAV_LINKS = [
   { to: "/projects", label: "Projects" },
   { to: "/clients", label: "Clients" },
   { to: "/blogs", label: "Insights" },
-  { to: "/documents", label: "Documents" },
+  { to: "/resources", label: "Resources" },
   { to: "/careers", label: "Careers" },
 ];
